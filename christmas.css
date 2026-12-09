@@ -1,0 +1,85 @@
+/* Tema "Natale" - rosso, verde abete e oro, luci, neve, Babbo Natale e renne. Si attiva con l'icona albero o con #tema=natale */
+html.natale{
+  color-scheme:light dark;
+  --bg:#fdf6ec;--card:#fffdf9;--ink:#3b1c1c;--mute:#8c6a5f;--line:#ecd2c0;
+  --accent:#1f7a43;--accent-ink:#fff;--run:#e8f5ea;--danger:#c0272d;
+  --gold:#d9a21b;--xred:#c0272d;
+}
+@media (prefers-color-scheme:dark){
+  html.natale{--bg:#0d2217;--card:#153326;--ink:#fdf3e7;--mute:#b6ccb8;--line:#2e5b42;--accent:#4fc27a;--accent-ink:#06210f;--run:#1c4a33;--danger:#ff6b6b;--gold:#f6c453;--xred:#ff6b6b}
+}
+html.natale body{
+  font-family:Georgia,"Palatino Linotype","Book Antiqua",serif;
+  padding-top:14px;padding-bottom:96px;
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(circle at 15px 15px,color-mix(in srgb,var(--gold) 28%,transparent) 2px,transparent 3px),
+    radial-gradient(circle at 55px 50px,color-mix(in srgb,var(--xred) 14%,transparent) 3px,transparent 4px);
+  background-size:70px 70px;
+}
+html.natale h1{font-size:28px;color:var(--xred);letter-spacing:.3px}
+html.natale h1::after{content:" 🎄";display:inline-block;animation:nat-wag 2.4s ease-in-out infinite;transform-origin:50% 90%}
+
+/* filo di luci in alto */
+html.natale body::before{
+  content:"";position:fixed;left:0;right:0;top:0;height:16px;z-index:45;pointer-events:none;
+  background:
+    radial-gradient(circle at 10px 8px,#ff3b3b 0 4px,transparent 5px) 0 0/80px 16px repeat-x,
+    radial-gradient(circle at 30px 8px,#ffc83d 0 4px,transparent 5px) 0 0/80px 16px repeat-x,
+    radial-gradient(circle at 50px 8px,#3ddc84 0 4px,transparent 5px) 0 0/80px 16px repeat-x,
+    radial-gradient(circle at 70px 8px,#4aa8ff 0 4px,transparent 5px) 0 0/80px 16px repeat-x;
+  filter:drop-shadow(0 0 4px rgba(255,255,255,.55));
+  animation:nat-lights 1.6s steps(2,jump-none) infinite;
+}
+
+/* riquadri */
+html.natale .summary div,
+html.natale .client,
+html.natale .dupe{border-radius:14px;border-width:2px;box-shadow:0 5px 0 color-mix(in srgb,var(--xred) 14%,transparent)}
+html.natale .summary div:first-child b::before{content:"🎁 "}
+html.natale .summary div:last-child b::before{content:"🎅 "}
+html.natale .client{position:relative;overflow:hidden;transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+html.natale .client:hover{transform:translateY(-2px)}
+html.natale .client:not(.running) .name::after{content:" ⭐";display:inline-block;opacity:.85}
+html.natale .client.running{border-color:var(--xred);box-shadow:0 0 0 3px color-mix(in srgb,var(--xred) 22%,transparent),0 5px 0 color-mix(in srgb,var(--xred) 22%,transparent)}
+html.natale .client.running::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:repeating-linear-gradient(45deg,var(--xred) 0 10px,#fff 10px 20px);animation:nat-candy 1s linear infinite;background-size:28px 28px}
+html.natale .client.running .name::after{content:" 🎅";display:inline-block;animation:nat-hop .8s ease-in-out infinite}
+html.natale .live{color:var(--xred);animation:nat-beat 1s ease-in-out infinite;transform-origin:left center}
+html.natale .live::before{content:"🔔 "}
+
+/* campi e pulsanti */
+html.natale input[type=text],html.natale .tok,html.natale .manual input{border-width:2px}
+html.natale input[type=text]:focus{outline-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent)}
+html.natale button{border-width:2px;transition:transform .15s cubic-bezier(.3,1.8,.5,1)}
+html.natale button:hover{transform:translateY(-2px) scale(1.06)}
+html.natale button:active{transform:scale(.92)}
+html.natale button.primary,html.natale button.stop{box-shadow:0 4px 0 rgba(0,0,0,.18)}
+html.natale button.primary:hover svg,html.natale button.stop:hover svg{animation:nat-hop .5s ease-in-out infinite}
+html.natale .dupe{background:var(--run)}
+html.natale .dlg{border-color:var(--xred)}
+
+/* personaggi in basso: cliccabili, saltano e parlano */
+#pets{position:fixed;left:0;right:0;bottom:0;height:90px;pointer-events:none;z-index:50;overflow:hidden}
+#pets .pet{position:absolute;bottom:4px;left:calc(var(--x) * 1%);font-size:38px;line-height:1;pointer-events:auto;cursor:pointer;user-select:none;-webkit-user-select:none;transform-origin:50% 100%;animation:nat-jump 2.4s cubic-bezier(.3,0,.4,1) infinite;animation-delay:var(--d)}
+#pets .pet:active{animation-play-state:paused;transform:scale(.85)}
+#pets .pet.say::after{content:attr(data-say);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--card);color:var(--ink);border:2px solid var(--xred);border-radius:12px;padding:2px 10px;font:700 14px Georgia,serif;animation:nat-pop .9s ease-out forwards}
+#pets .pet.say{animation:nat-hop .25s ease-in-out 3}
+#pets .heart{position:absolute;bottom:0;left:calc(var(--x) * 1%);font-size:20px;opacity:0;animation:nat-float 6s ease-in infinite;animation-delay:var(--d)}
+
+/* neve */
+#snow{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+#snow .flake{position:absolute;top:-24px;left:calc(var(--x) * 1%);font-size:calc(var(--s) * 1px);color:#fff;opacity:0;text-shadow:0 0 3px rgba(80,120,160,.55);animation:nat-fall var(--t) linear infinite;animation-delay:var(--d)}
+
+@keyframes nat-lights{0%{opacity:1;filter:drop-shadow(0 0 4px rgba(255,255,255,.55)) hue-rotate(0)}100%{opacity:.55;filter:drop-shadow(0 0 2px rgba(255,255,255,.3)) hue-rotate(90deg)}}
+@keyframes nat-candy{to{background-position:28px 0}}
+@keyframes nat-jump{0%,60%,100%{transform:translateY(0) scale(1,1)}10%{transform:translateY(0) scale(1.1,.9)}30%{transform:translateY(-30px) scale(.95,1.07)}45%{transform:translateY(0) scale(1.08,.92)}}
+@keyframes nat-hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes nat-beat{0%,100%{transform:scale(1)}15%{transform:scale(1.05)}30%{transform:scale(1)}}
+@keyframes nat-wag{0%,100%{transform:rotate(0)}25%{transform:rotate(8deg)}75%{transform:rotate(-8deg)}}
+@keyframes nat-pop{0%{opacity:0;transform:translateX(-50%) translateY(6px) scale(.6)}20%{opacity:1;transform:translateX(-50%) translateY(-4px) scale(1.1)}80%{opacity:1}100%{opacity:0;transform:translateX(-50%) translateY(-14px) scale(1)}}
+@keyframes nat-float{0%{opacity:0;transform:translateY(0) scale(.6)}15%{opacity:.95}100%{opacity:0;transform:translateY(-80px) translateX(14px) scale(1.2)}}
+@keyframes nat-fall{0%{opacity:0;transform:translate(0,0) rotate(0)}8%{opacity:.9}92%{opacity:.9}100%{opacity:0;transform:translate(24px,calc(100vh + 30px)) rotate(180deg)}}
+
+@media (prefers-reduced-motion:reduce){
+  html.natale .client:hover,html.natale button:hover,html.natale button:active{transform:none}
+}

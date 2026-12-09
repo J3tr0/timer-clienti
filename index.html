@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Timer clienti</title>
-<link id="favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%231f6f5c%22/%3E%3Crect x=%2226%22 y=%227%22 width=%2212%22 height=%226%22 rx=%222%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2232%22 cy=%2236%22 r=%2220%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%225%22/%3E%3Cpath d=%22M32 36V23M32 36l9 6%22 stroke=%22%23fff%22 stroke-width=%225%22 stroke-linecap=%22round%22 fill=%22none%22/%3E%3C/svg%3E" data-pucci="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230e8a8c%22/%3E%3Cg fill=%22%23fff%22%3E%3Cellipse cx=%2218%22 cy=%2230%22 rx=%226%22 ry=%228%22/%3E%3Cellipse cx=%2229%22 cy=%2219%22 rx=%226%22 ry=%228%22/%3E%3Cellipse cx=%2243%22 cy=%2219%22 rx=%226%22 ry=%228%22/%3E%3Cellipse cx=%2254%22 cy=%2230%22 rx=%226%22 ry=%228%22 transform=%22translate(-6 0)%22/%3E%3Cpath d=%22M32 30c-9 0-16 8-16 15 0 5 4 8 9 8 3 0 5-1 7-1s4 1 7 1c5 0 9-3 9-8 0-7-7-15-16-15z%22/%3E%3C/g%3E%3C/svg%3E">
+<link id="favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%231f6f5c%22/%3E%3Crect x=%2226%22 y=%227%22 width=%2212%22 height=%226%22 rx=%222%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2232%22 cy=%2236%22 r=%2220%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%225%22/%3E%3Cpath d=%22M32 36V23M32 36l9 6%22 stroke=%22%23fff%22 stroke-width=%225%22 stroke-linecap=%22round%22 fill=%22none%22/%3E%3C/svg%3E" data-natale="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23c0272d%22/%3E%3Cpolygon points=%2232%2C9 44%2C26 38%2C26 48%2C40 40%2C40 50%2C53 14%2C53 24%2C40 16%2C40 26%2C26 20%2C26%22 fill=%22%23fff%22/%3E%3Crect x=%2229%22 y=%2253%22 width=%226%22 height=%226%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2232%22 cy=%228%22 r=%223%22 fill=%22%23ffc83d%22/%3E%3C/svg%3E" data-pucci="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230e8a8c%22/%3E%3Cg fill=%22%23fff%22%3E%3Cellipse cx=%2218%22 cy=%2230%22 rx=%226%22 ry=%228%22/%3E%3Cellipse cx=%2229%22 cy=%2219%22 rx=%226%22 ry=%228%22/%3E%3Cellipse cx=%2243%22 cy=%2219%22 rx=%226%22 ry=%228%22/%3E%3Cellipse cx=%2254%22 cy=%2230%22 rx=%226%22 ry=%228%22 transform=%22translate(-6 0)%22/%3E%3Cpath d=%22M32 30c-9 0-16 8-16 15 0 5 4 8 9 8 3 0 5-1 7-1s4 1 7 1c5 0 9-3 9-8 0-7-7-15-16-15z%22/%3E%3C/g%3E%3C/svg%3E">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
@@ -98,7 +98,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   <div id="dupe" class="dupe" role="alertdialog" aria-live="assertive" style="display:none"></div>
   <div id="status" class="note" style="display:none"></div>
   <div id="list"></div>
-  <div class="backup"><button id="temaBtn" type="button" class="ghost ib" aria-label="Tema pucci" title="Tema pucci" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg></button><button id="shareBtn" type="button" class="ghost ib" aria-label="Copia link di accesso da condividere" title="Copia link di accesso da condividere"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg></button><button id="logoutBtn" type="button" class="ghost ib" aria-label="Esci e rimuovi token" title="Esci e rimuovi token"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg></button><span id="saveState" class="sub" style="margin:0 0 0 auto"></span></div>
+  <div class="backup"><button id="temaBtn" type="button" class="ghost ib" aria-label="Tema pucci" title="Tema pucci" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg></button><button id="natBtn" type="button" class="ghost ib" aria-label="Tema natalizio" title="Tema natalizio" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m17 14 3 3.3a1 1 0 0 1-.7 1.7H4.7a1 1 0 0 1-.7-1.7L7 14h-.3a1 1 0 0 1-.7-1.7L9 9h-.2A1 1 0 0 1 8 7.3L12 3l4 4.3a1 1 0 0 1-.8 1.7H15l3 3.3a1 1 0 0 1-.7 1.7H17Z"/><path d="M12 22v-3"/></svg></button><button id="shareBtn" type="button" class="ghost ib" aria-label="Copia link di accesso da condividere" title="Copia link di accesso da condividere"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg></button><button id="logoutBtn" type="button" class="ghost ib" aria-label="Esci e rimuovi token" title="Esci e rimuovi token"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg></button><span id="saveState" class="sub" style="margin:0 0 0 auto"></span></div>
   </div>
 </main>
 <script>
@@ -150,44 +150,72 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     if(extra!==undefined)b.appendChild(document.createTextNode(extra));
     return b;
   }
-  /* Tema pucci: carica pucci.css solo quando serve */
-  var TEMA='timer-clienti-tema',pucci=false,actx=null;
+  /* Temi: pucci.css o christmas.css, caricati solo quando servono */
+  var TEMA='timer-clienti-tema',tema='',actx=null;
+  var TEMI={
+    pucci:{css:'pucci.css',cls:'pucci',btn:'temaBtn',start:'bau',stop:'miao',
+      pets:[['🐱','Miao!','miao',3],['🐈','Miao!','miao',18],['😺','Miao!','miao',34],['🐶','Bau!','bau',50],['🐈‍⬛','Miao!','miao',66],['😸','Prrr!','miao',82]],
+      hearts:['💚','🩵','💚','🩵'],snow:false},
+    natale:{css:'christmas.css',cls:'natale',btn:'natBtn',start:'bell',stop:'hoho',
+      pets:[['🎄','Buon Natale!','bell',3],['🎅','Ho ho ho!','hoho',20],['⛄','Brr!','bell',37],['🦌','Hop hop!','bell',54],['🎁','Sorpresa!','bell',70],['🔔','Din don!','bell',86]],
+      hearts:['⭐','✨','⭐','✨'],snow:true}
+  };
   function sound(kind){
     try{
       var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
       actx=actx||new AC();if(actx.state==='suspended')actx.resume();
       var t=actx.currentTime;
-      function tone(type,f0,f1,at,dur,vol){
+      function tone(type,f0,f1,at,dur,vol,bp){
         var o=actx.createOscillator(),g=actx.createGain(),f=actx.createBiquadFilter();
-        f.type='bandpass';f.frequency.value=900;f.Q.value=.8;
+        f.type='bandpass';f.frequency.value=bp||900;f.Q.value=bp?.4:.8;
         o.type=type;o.frequency.setValueAtTime(f0,t+at);o.frequency.exponentialRampToValueAtTime(f1,t+at+dur);
         g.gain.setValueAtTime(.0001,t+at);g.gain.exponentialRampToValueAtTime(vol,t+at+.02);g.gain.exponentialRampToValueAtTime(.0001,t+at+dur);
         o.connect(f);f.connect(g);g.connect(actx.destination);o.start(t+at);o.stop(t+at+dur+.02);
       }
       if(kind==='bau'){tone('sawtooth',420,160,0,.14,.25);tone('sawtooth',460,170,.2,.16,.25)}
       else if(kind==='miao'){tone('triangle',520,880,0,.18,.22);tone('triangle',880,480,.18,.34,.22)}
+      else if(kind==='bell'){[1320,1760,1320,990].forEach(function(f,i){tone('sine',f,f*.995,i*.16,.5,.16,2000);tone('sine',f*2.01,f*2,i*.16,.3,.05,4000)})}
+      else if(kind==='hoho'){[0,.28,.56].forEach(function(at){tone('sawtooth',150,105,at,.2,.3,300)})}
       else{tone('sine',1200,1800,0,.08,.15);tone('sine',1500,2200,.1,.08,.15)}
     }catch(x){}
   }
-  function buildPets(){
-    if($('pets'))return;
+  function buildPets(T){
+    var old=$('pets');if(old)old.remove();
     var box=el('div');box.id='pets';box.setAttribute('aria-hidden','true');
-    [['🐱','Miao!','miao',3],['🐈','Miao!','miao',18],['😺','Miao!','miao',34],['🐶','Bau!','bau',50],['🐈‍⬛','Miao!','miao',66],['😸','Prrr!','miao',82]].forEach(function(p,i){
+    T.pets.forEach(function(p,i){
       var s=el('span','pet',p[0]);s.style.setProperty('--x',p[3]);s.style.setProperty('--d',(i*.37)+'s');s.setAttribute('data-say',p[1]);
       s.onclick=function(){s.classList.remove('say');void s.offsetWidth;s.classList.add('say');sound(p[2]);setTimeout(function(){s.classList.remove('say')},900)};
       box.appendChild(s);
     });
-    ['💚','🩵','💚','🩵'].forEach(function(h,i){var e=el('span','heart',h);e.style.setProperty('--x',12+i*24);e.style.setProperty('--d',(i*1.5)+'s');box.appendChild(e)});
+    T.hearts.forEach(function(h,i){var e=el('span','heart',h);e.style.setProperty('--x',12+i*24);e.style.setProperty('--d',(i*1.5)+'s');box.appendChild(e)});
     document.body.appendChild(box);
   }
-  function setTema(on,keep){
-    pucci=!!on;
-    if(on&&!$('pucciCss')){var l=document.createElement('link');l.id='pucciCss';l.rel='stylesheet';l.href='pucci.css';document.head.appendChild(l)}
-    document.documentElement.classList.toggle('pucci',pucci);
-    var fv=$('favicon');if(!fv.getAttribute('data-std'))fv.setAttribute('data-std',fv.getAttribute('href'));fv.setAttribute('href',fv.getAttribute(pucci?'data-pucci':'data-std'));
-    if(on){buildPets()}else if($('pets')){$('pets').remove()}
-    $('temaBtn').setAttribute('aria-pressed',pucci?'true':'false');
-    if(!keep){try{if(on)localStorage.setItem(TEMA,'pucci');else localStorage.removeItem(TEMA)}catch(x){}}
+  function buildSnow(){
+    var old=$('snow');if(old)old.remove();
+    var sn=el('div');sn.id='snow';sn.setAttribute('aria-hidden','true');
+    for(var i=0;i<26;i++){
+      var f=el('span','flake',i%3?'❄':'•');
+      f.style.setProperty('--x',Math.round(Math.random()*100));f.style.setProperty('--s',10+Math.round(Math.random()*14));
+      f.style.setProperty('--t',(7+Math.random()*7).toFixed(1)+'s');f.style.setProperty('--d','-'+(Math.random()*12).toFixed(1)+'s');
+      sn.appendChild(f);
+    }
+    document.body.appendChild(sn);
+  }
+  function setTema(name,keep){
+    name=TEMI[name]?name:'';tema=name;
+    ['pucciCss','natCss'].forEach(function(id){var l=$(id);if(l)l.remove()});
+    Object.keys(TEMI).forEach(function(k){
+      document.documentElement.classList.toggle(TEMI[k].cls,k===name);
+      $(TEMI[k].btn).setAttribute('aria-pressed',k===name?'true':'false');
+    });
+    var fv=$('favicon');if(!fv.getAttribute('data-std'))fv.setAttribute('data-std',fv.getAttribute('href'));
+    fv.setAttribute('href',fv.getAttribute(name?'data-'+name:'data-std'));
+    var sn=$('snow');if(sn)sn.remove();var pe=$('pets');if(pe)pe.remove();
+    if(name){
+      var T=TEMI[name],l=document.createElement('link');l.id=name==='pucci'?'pucciCss':'natCss';l.rel='stylesheet';l.href=T.css;document.head.appendChild(l);
+      buildPets(T);if(T.snow)buildSnow();
+    }
+    if(!keep){try{if(name)localStorage.setItem(TEMA,name);else localStorage.removeItem(TEMA)}catch(x){}}
   }
   function api(method,body){
     var url='https://api.github.com/repos/'+repo+'/contents/'+FILE+(method==='GET'?'?t='+Date.now():'');
@@ -237,7 +265,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
       var al=el('span','',''+'');al.style.display='block';al.style.fontSize='12px';al.setAttribute('data-all',c.id);al.textContent='Totale complessivo '+hm(totalOf(c));
       t.appendChild(b);t.appendChild(s);t.appendChild(al);row.appendChild(t);
       var btn=c.startedAt?ibtn('stop','stop','Ferma'):ibtn('primary','play','Avvia');
-      btn.onclick=function(){if(c.startedAt){stopClient(c);if(pucci)sound('miao')}else{startClient(c);if(pucci)sound('bau')}save();render()};
+      btn.onclick=function(){if(c.startedAt){stopClient(c);if(tema)sound(TEMI[tema].stop)}else{startClient(c);if(tema)sound(TEMI[tema].start)}save();render()};
       row.appendChild(btn);card.appendChild(row);
       if(c.startedAt){var l=el('div','live','00:00:00');l.setAttribute('data-live',c.id);card.appendChild(l)}
       var tools=el('div','tools');
@@ -387,7 +415,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     token='';loaded=false;clients=[];sessions=[];showApp(false);
   };
   $('shareBtn').onclick=function(){
-    var u=location.origin+location.pathname+'#t='+encodeURIComponent(token)+'&r='+encodeURIComponent(repo)+(pucci?'&tema=pucci':'');
+    var u=location.origin+location.pathname+'#t='+encodeURIComponent(token)+'&r='+encodeURIComponent(repo)+(tema?'&tema='+tema:'');
     var done=function(){saved('Link copiato: invialo solo a persone fidate');setTimeout(function(){saved('')},6000)};
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,function(){window.prompt('Copia il link (contiene il token):',u)})}
     else{window.prompt('Copia il link (contiene il token):',u)}
@@ -397,8 +425,9 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   $('repoInput').value=DEFAULT_REPO;
   try{
     var hp=new URLSearchParams(location.hash.slice(1)),ht=hp.get('t');
-    if(hp.get('tema')==='pucci'){localStorage.setItem(TEMA,'pucci')}
-    if(hp.get('tema')==='pucci'&&!ht){history.replaceState(null,'',location.pathname+location.search)}
+    var hv=hp.get('tema');
+    if(hv&&TEMI[hv]){localStorage.setItem(TEMA,hv)}
+    if(hv&&TEMI[hv]&&!ht){history.replaceState(null,'',location.pathname+location.search)}
     if(ht){
       var hr=hp.get('r')||DEFAULT_REPO;
       localStorage.setItem(CFG,JSON.stringify({token:ht.trim(),repo:hr.trim()}));
@@ -406,8 +435,9 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     }
   }catch(x){}
   try{var c=JSON.parse(localStorage.getItem(CFG)||'null');if(c&&c.token){token=c.token;repo=c.repo||DEFAULT_REPO;$('repoInput').value=repo}}catch(x){}
-  $('temaBtn').onclick=function(){setTema(!pucci)};
-  try{if(localStorage.getItem(TEMA)==='pucci')setTema(true,true)}catch(x){}
+  $('temaBtn').onclick=function(){setTema(tema==='pucci'?'':'pucci')};
+  $('natBtn').onclick=function(){setTema(tema==='natale'?'':'natale')};
+  try{var tv=localStorage.getItem(TEMA);if(TEMI[tv])setTema(tv,true)}catch(x){}
   if(token){start()}else{showApp(false)}
 })();
 </script>
