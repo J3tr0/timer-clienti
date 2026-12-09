@@ -1,0 +1,66 @@
+/* Tema "Pucci" - gattini, cagnolini e cose carine. Si attiva con l'icona zampa o con #tema=pucci */
+html.pucci{
+  color-scheme:light dark;
+  --bg:#fff0f6;--card:#fff;--ink:#5b3049;--mute:#a37a92;--line:#f9c9de;
+  --accent:#ec5f9c;--accent-ink:#fff;--run:#ffe1ef;--danger:#e5484d;
+}
+@media (prefers-color-scheme:dark){
+  html.pucci{--bg:#2b1824;--card:#3a2232;--ink:#ffe6f1;--mute:#d9a4bf;--line:#5c3550;--accent:#ff7ab3;--accent-ink:#3a1428;--run:#4a2640;--danger:#ff7a80}
+}
+html.pucci body{
+  font-family:ui-rounded,"Quicksand","Nunito","Trebuchet MS",system-ui,sans-serif;
+  padding-bottom:96px;
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(circle at 20px 20px,color-mix(in srgb,var(--accent) 16%,transparent) 3px,transparent 4px),
+    radial-gradient(circle at 60px 60px,color-mix(in srgb,var(--accent) 10%,transparent) 5px,transparent 6px);
+  background-size:80px 80px;
+}
+html.pucci h1{font-size:26px;color:var(--accent)}
+html.pucci h1::after{content:" 🐾";display:inline-block;animation:pu-wag 2s ease-in-out infinite;transform-origin:70% 90%}
+
+/* riquadri */
+html.pucci .summary div,
+html.pucci .client,
+html.pucci .dupe{border-radius:22px;border-width:2px;box-shadow:0 6px 0 color-mix(in srgb,var(--accent) 18%,transparent)}
+html.pucci .summary div:first-child b::before{content:"💖 "}
+html.pucci .summary div:last-child b::before{content:"🐱 "}
+html.pucci .client{transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+html.pucci .client:hover{transform:translateY(-3px) rotate(-.4deg)}
+html.pucci .client.running{animation:pu-bob 1.6s ease-in-out infinite;box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 25%,transparent),0 6px 0 color-mix(in srgb,var(--accent) 25%,transparent)}
+html.pucci .client.running .name::after{content:" 🐶";display:inline-block;animation:pu-hop .8s ease-in-out infinite}
+html.pucci .client:not(.running) .name::after{content:" 🐱";display:inline-block;opacity:.8}
+html.pucci .live{animation:pu-beat 1s ease-in-out infinite;transform-origin:left center}
+html.pucci .live::before{content:"💗 "}
+
+/* campi e pulsanti */
+html.pucci input[type=text],html.pucci .tok,html.pucci .manual input{border-radius:999px;border-width:2px;padding-left:18px}
+html.pucci input[type=text]:focus{outline-color:var(--accent);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 20%,transparent)}
+html.pucci button{border-radius:999px;border-width:2px;transition:transform .15s cubic-bezier(.3,1.8,.5,1)}
+html.pucci button:hover{transform:scale(1.12) rotate(-4deg)}
+html.pucci button:active{transform:scale(.88)}
+html.pucci button.primary,html.pucci button.stop{box-shadow:0 4px 0 rgba(0,0,0,.14)}
+html.pucci button.primary:hover svg,
+html.pucci button.stop:hover svg{animation:pu-hop .5s ease-in-out infinite}
+html.pucci .dupe{background:var(--run)}
+
+/* animaletti fissi in basso, cliccabili: saltano, parlano e abbaiano */
+#pets{position:fixed;left:0;right:0;bottom:0;height:90px;pointer-events:none;z-index:50;overflow:hidden}
+#pets .pet{position:absolute;bottom:4px;left:calc(var(--x) * 1%);font-size:38px;line-height:1;pointer-events:auto;cursor:pointer;user-select:none;-webkit-user-select:none;transform-origin:50% 100%;animation:pu-jump 2.2s cubic-bezier(.3,0,.4,1) infinite;animation-delay:var(--d)}
+#pets .pet:active{animation-play-state:paused;transform:scale(.85)}
+#pets .pet.say::after{content:attr(data-say);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--card);color:var(--ink);border:2px solid var(--accent);border-radius:14px;padding:2px 10px;font:700 14px ui-rounded,system-ui,sans-serif;animation:pu-pop .9s ease-out forwards}
+#pets .pet.say{animation:pu-hop .25s ease-in-out 3}
+#pets .heart{position:absolute;bottom:0;left:calc(var(--x) * 1%);font-size:20px;opacity:0;animation:pu-float 6s ease-in infinite;animation-delay:var(--d)}
+
+@keyframes pu-jump{0%,60%,100%{transform:translateY(0) scale(1,1)}10%{transform:translateY(0) scale(1.12,.88)}30%{transform:translateY(-34px) scale(.94,1.08)}45%{transform:translateY(0) scale(1.1,.9)}52%{transform:translateY(-8px)}}
+@keyframes pu-hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes pu-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes pu-beat{0%,100%{transform:scale(1)}15%{transform:scale(1.06)}30%{transform:scale(1)}45%{transform:scale(1.04)}}
+@keyframes pu-wag{0%,100%{transform:rotate(0)}25%{transform:rotate(14deg)}75%{transform:rotate(-14deg)}}
+@keyframes pu-pop{0%{opacity:0;transform:translateX(-50%) translateY(6px) scale(.6)}20%{opacity:1;transform:translateX(-50%) translateY(-4px) scale(1.1)}80%{opacity:1}100%{opacity:0;transform:translateX(-50%) translateY(-14px) scale(1)}}
+@keyframes pu-float{0%{opacity:0;transform:translateY(0) scale(.6)}15%{opacity:.9}100%{opacity:0;transform:translateY(-80px) translateX(14px) scale(1.2)}}
+
+/* chi preferisce meno movimento: tutto fermo (le animazioni sono comunque disattivate dalla pagina) */
+@media (prefers-reduced-motion:reduce){
+  html.pucci .client:hover,html.pucci button:hover,html.pucci button:active{transform:none}
+}
