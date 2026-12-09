@@ -83,7 +83,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   <h1>Timer clienti</h1>
   <p class="sub">Un solo timer attivo alla volta. Il tempo si somma alle sessioni precedenti di ogni cliente.</p>
   <div class="summary">
-    <div><b id="grand">0h 00m</b><span>Totale di tutti i clienti</span></div>
+    <div><b id="grand">0h 00m</b><span id="grandLbl">Totale del mese, tutti i clienti</span></div>
     <div><b id="active">Nessuno</b><span>Timer attivo</span></div>
   </div>
   <form class="add" id="addForm">
@@ -111,6 +111,20 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
   function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
   function totalOf(c){return (c.totalMs||0)+(c.startedAt?Date.now()-c.startedAt:0)}
+  /* Ore del mese solare corrente (dal 1 all'ultimo giorno), sommate dalle sessioni.
+     Una sessione a cavallo di due mesi viene divisa; il tempo aggiunto a mano conta nel mese in cui e' stato inserito. */
+  function monthRange(){var n=new Date();return [new Date(n.getFullYear(),n.getMonth(),1).getTime(),new Date(n.getFullYear(),n.getMonth()+1,1).getTime()]}
+  function monthOf(c){
+    var r=monthRange(),a=r[0],b=r[1],now=Date.now(),sum=0;
+    sessions.forEach(function(x){
+      if(x.clientId!==c.id)return;
+      if(x.manual){if(x.end>=a&&x.end<b)sum+=x.ms;return}
+      var o=Math.min(x.end,b)-Math.max(x.start,a);if(o>0)sum+=o;
+    });
+    if(c.startedAt){var o2=Math.min(now,b)-Math.max(c.startedAt,a);if(o2>0)sum+=o2}
+    return sum;
+  }
+  function monthName(){var m=new Date().toLocaleString('it-IT',{month:'long',year:'numeric'});return m.charAt(0).toUpperCase()+m.slice(1)}
   function enc(s){return btoa(unescape(encodeURIComponent(s)))}
   function dec64(s){return decodeURIComponent(escape(atob(s.replace(/\n/g,''))))}
   function status(msg,err){var s=$('status');s.style.display=msg?'block':'none';s.className='note'+(err?' err':'');s.textContent=msg||''}
@@ -213,9 +227,10 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
       var row=el('div','row');
       row.appendChild(el('div','name',c.name));
       var t=el('div','total');
-      var b=el('b','',hm(totalOf(c)));b.setAttribute('data-total',c.id);
-      var s=el('span','',dec(totalOf(c)));s.setAttribute('data-dec',c.id);
-      t.appendChild(b);t.appendChild(s);row.appendChild(t);
+      var b=el('b','',hm(monthOf(c)));b.setAttribute('data-total',c.id);
+      var s=el('span','',dec(monthOf(c))+' nel mese');s.setAttribute('data-dec',c.id);
+      var al=el('span','',''+'');al.style.display='block';al.style.fontSize='12px';al.setAttribute('data-all',c.id);al.textContent='Totale complessivo '+hm(totalOf(c));
+      t.appendChild(b);t.appendChild(s);t.appendChild(al);row.appendChild(t);
       var btn=c.startedAt?ibtn('stop','stop','Ferma'):ibtn('primary','play','Avvia');
       btn.onclick=function(){if(c.startedAt){stopClient(c);if(pucci)sound('miao')}else{startClient(c);if(pucci)sound('bau')}save();render()};
       row.appendChild(btn);card.appendChild(row);
@@ -255,12 +270,13 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   function updateTicks(){
     var g=0,act=null;
     clients.forEach(function(c){
-      g+=totalOf(c);if(c.startedAt)act=c;
-      var t=document.querySelector('[data-total="'+c.id+'"]');if(t)t.textContent=hm(totalOf(c));
-      var d=document.querySelector('[data-dec="'+c.id+'"]');if(d)d.textContent=dec(totalOf(c));
+      var mo=monthOf(c);g+=mo;if(c.startedAt)act=c;
+      var t=document.querySelector('[data-total="'+c.id+'"]');if(t)t.textContent=hm(mo);
+      var d=document.querySelector('[data-dec="'+c.id+'"]');if(d)d.textContent=dec(mo)+' nel mese';
+      var al=document.querySelector('[data-all="'+c.id+'"]');if(al)al.textContent='Totale complessivo '+hm(totalOf(c));
       var l=document.querySelector('[data-live="'+c.id+'"]');if(l)l.textContent=hms(Date.now()-c.startedAt);
     });
-    $('grand').textContent=hm(g);
+    $('grand').textContent=hm(g);$('grandLbl').textContent='Totale di '+monthName()+', tutti i clienti';
     $('active').textContent=act?act.name:'Nessuno';
     document.title=act?hms(Date.now()-act.startedAt)+' '+act.name:'Timer clienti';
   }
