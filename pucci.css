@@ -1,11 +1,11 @@
-/* Tema "Pucci" - gattini, cagnolini e cose carine. Si attiva con l'icona zampa o con #tema=pucci */
+/* Tema "Pucci" - gattini (soprattutto), qualche cagnolino, verde, ottanio e verdino. Si attiva con l'icona zampa o con #tema=pucci */
 html.pucci{
   color-scheme:light dark;
-  --bg:#fff0f6;--card:#fff;--ink:#5b3049;--mute:#a37a92;--line:#f9c9de;
-  --accent:#ec5f9c;--accent-ink:#fff;--run:#ffe1ef;--danger:#e5484d;
+  --bg:#ecfaf2;--card:#fff;--ink:#17464a;--mute:#5a8c88;--line:#bde8d6;
+  --accent:#0e8a8c;--accent-ink:#fff;--run:#d6f4e4;--danger:#e5484d;
 }
 @media (prefers-color-scheme:dark){
-  html.pucci{--bg:#2b1824;--card:#3a2232;--ink:#ffe6f1;--mute:#d9a4bf;--line:#5c3550;--accent:#ff7ab3;--accent-ink:#3a1428;--run:#4a2640;--danger:#ff7a80}
+  html.pucci{--bg:#0e2826;--card:#16393a;--ink:#e2fbf1;--mute:#8cc9bd;--line:#29595a;--accent:#3cccbc;--accent-ink:#07302d;--run:#1c4d49;--danger:#ff7a80}
 }
 html.pucci body{
   font-family:ui-rounded,"Quicksand","Nunito","Trebuchet MS",system-ui,sans-serif;
@@ -23,15 +23,15 @@ html.pucci h1::after{content:" 🐾";display:inline-block;animation:pu-wag 2s ea
 html.pucci .summary div,
 html.pucci .client,
 html.pucci .dupe{border-radius:22px;border-width:2px;box-shadow:0 6px 0 color-mix(in srgb,var(--accent) 18%,transparent)}
-html.pucci .summary div:first-child b::before{content:"💖 "}
-html.pucci .summary div:last-child b::before{content:"🐱 "}
+html.pucci .summary div:first-child b::before{content:"💚 "}
+html.pucci .summary div:last-child b::before{content:"🐈 "}
 html.pucci .client{transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
 html.pucci .client:hover{transform:translateY(-3px) rotate(-.4deg)}
 html.pucci .client.running{animation:pu-bob 1.6s ease-in-out infinite;box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 25%,transparent),0 6px 0 color-mix(in srgb,var(--accent) 25%,transparent)}
-html.pucci .client.running .name::after{content:" 🐶";display:inline-block;animation:pu-hop .8s ease-in-out infinite}
+html.pucci .client.running .name::after{content:" 😺";display:inline-block;animation:pu-hop .8s ease-in-out infinite}
 html.pucci .client:not(.running) .name::after{content:" 🐱";display:inline-block;opacity:.8}
 html.pucci .live{animation:pu-beat 1s ease-in-out infinite;transform-origin:left center}
-html.pucci .live::before{content:"💗 "}
+html.pucci .live::before{content:"💚 "}
 
 /* campi e pulsanti */
 html.pucci input[type=text],html.pucci .tok,html.pucci .manual input{border-radius:999px;border-width:2px;padding-left:18px}
