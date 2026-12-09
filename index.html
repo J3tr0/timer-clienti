@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Timer clienti</title>
+<link id="favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%231f6f5c%22/%3E%3Crect x=%2226%22 y=%227%22 width=%2212%22 height=%226%22 rx=%222%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2232%22 cy=%2236%22 r=%2220%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%225%22/%3E%3Cpath d=%22M32 36V23M32 36l9 6%22 stroke=%22%23fff%22 stroke-width=%225%22 stroke-linecap=%22round%22 fill=%22none%22/%3E%3C/svg%3E" data-pucci="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%23ec5f9c%22/%3E%3Cg fill=%22%23fff%22%3E%3Cellipse cx=%2218%22 cy=%2230%22 rx=%226%22 ry=%228%22/%3E%3Cellipse cx=%2229%22 cy=%2219%22 rx=%226%22 ry=%228%22/%3E%3Cellipse cx=%2243%22 cy=%2219%22 rx=%226%22 ry=%228%22/%3E%3Cellipse cx=%2254%22 cy=%2230%22 rx=%226%22 ry=%228%22 transform=%22translate(-6 0)%22/%3E%3Cpath d=%22M32 30c-9 0-16 8-16 15 0 5 4 8 9 8 3 0 5-1 7-1s4 1 7 1c5 0 9-3 9-8 0-7-7-15-16-15z%22/%3E%3C/g%3E%3C/svg%3E">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
@@ -164,6 +165,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     pucci=!!on;
     if(on&&!$('pucciCss')){var l=document.createElement('link');l.id='pucciCss';l.rel='stylesheet';l.href='pucci.css';document.head.appendChild(l)}
     document.documentElement.classList.toggle('pucci',pucci);
+    var fv=$('favicon');if(!fv.getAttribute('data-std'))fv.setAttribute('data-std',fv.getAttribute('href'));fv.setAttribute('href',fv.getAttribute(pucci?'data-pucci':'data-std'));
     if(on){buildPets()}else if($('pets')){$('pets').remove()}
     $('temaBtn').setAttribute('aria-pressed',pucci?'true':'false');
     if(!keep){try{if(on)localStorage.setItem(TEMA,'pucci');else localStorage.removeItem(TEMA)}catch(x){}}
