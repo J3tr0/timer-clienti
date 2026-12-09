@@ -47,6 +47,11 @@ button.ghost:hover{color:var(--ink)}
 .manual{display:flex;gap:6px;margin-top:8px;align-items:center;font-size:14px}
 .manual input{width:80px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
 .backup{display:flex;gap:8px;margin-top:24px}
+svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}
+button.ib{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:40px;min-height:40px}
+button.ghost.ib{min-width:36px;min-height:36px}
+button.ib svg.fill{fill:currentColor}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .filebtn{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:9px 14px}
 .filebtn:hover{border-color:var(--accent)}
 .stack{display:flex;flex-direction:column;gap:8px}
@@ -61,7 +66,7 @@ button.ghost:hover{color:var(--ink)}
     <form id="setupForm" class="stack">
       <input type="text" id="repoInput" placeholder="utente/repository-dati" autocomplete="off">
       <input type="password" id="tokenInput" placeholder="Token GitHub" autocomplete="off" class="tok">
-      <button class="primary" type="submit">Collega</button>
+      <button class="primary ib" type="submit" aria-label="Collega" title="Collega"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button>
     </form>
     <p class="note err" id="setupErr"></p>
   </section>
@@ -74,11 +79,11 @@ button.ghost:hover{color:var(--ink)}
   </div>
   <form class="add" id="addForm">
     <input type="text" id="newName" placeholder="Nome nuovo cliente" maxlength="80" autocomplete="off">
-    <button class="primary" type="submit">Aggiungi</button>
+    <button class="primary ib" type="submit" aria-label="Aggiungi cliente" title="Aggiungi cliente"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button>
   </form>
   <div id="status" class="note" style="display:none"></div>
   <div id="list"></div>
-  <div class="backup"><button id="logoutBtn" type="button" class="ghost">Esci e rimuovi token</button><span id="saveState" class="sub" style="margin:0 0 0 auto"></span></div>
+  <div class="backup"><button id="logoutBtn" type="button" class="ghost ib" aria-label="Esci e rimuovi token" title="Esci e rimuovi token"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg></button><span id="saveState" class="sub" style="margin:0 0 0 auto"></span></div>
   </div>
 </main>
 <script>
@@ -101,6 +106,21 @@ button.ghost:hover{color:var(--ink)}
   function status(msg,err){var s=$('status');s.style.display=msg?'block':'none';s.className='note'+(err?' err':'');s.textContent=msg||''}
   function saved(msg){var s=$('saveState');s.textContent=msg||''}
 
+  var ICONS={
+    play:'<polygon points="6 3 20 12 6 21 6 3"/>',
+    stop:'<rect width="14" height="14" x="5" y="5" rx="2"/>',
+    list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
+    up:'<path d="m18 15-6-6-6 6"/>',
+    clock:'<path d="M12 6v6l3.644 1.822"/><path d="M16 19h6"/><path d="M19 16v6"/><path d="M21.92 13.267a10 10 0 1 0-8.653 8.653"/>',
+    trash:'<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><path d="M10 11v6M14 11v6"/>',
+    check:'<path d="M20 6 9 17l-5-5"/>'
+  };
+  function ibtn(cls,name,label,extra){
+    var b=el('button',cls+' ib');b.type='button';b.title=label;b.setAttribute('aria-label',label);
+    b.innerHTML='<svg class="i'+(name==='play'||name==='stop'?' fill':'')+'" viewBox="0 0 24 24" aria-hidden="true">'+ICONS[name]+'</svg>';
+    if(extra!==undefined)b.appendChild(document.createTextNode(extra));
+    return b;
+  }
   function api(method,body){
     var url='https://api.github.com/repos/'+repo+'/contents/'+FILE+(method==='GET'?'?t='+Date.now():'');
     var opt={method:method,headers:{'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}};
@@ -147,24 +167,24 @@ button.ghost:hover{color:var(--ink)}
       var b=el('b','',hm(totalOf(c)));b.setAttribute('data-total',c.id);
       var s=el('span','',dec(totalOf(c)));s.setAttribute('data-dec',c.id);
       t.appendChild(b);t.appendChild(s);row.appendChild(t);
-      var btn=el('button',c.startedAt?'stop':'primary',c.startedAt?'Ferma':'Avvia');
+      var btn=c.startedAt?ibtn('stop','stop','Ferma'):ibtn('primary','play','Avvia');
       btn.onclick=function(){if(c.startedAt){stopClient(c)}else{startClient(c)}save();render()};
       row.appendChild(btn);card.appendChild(row);
       if(c.startedAt){var l=el('div','live','00:00:00');l.setAttribute('data-live',c.id);card.appendChild(l)}
       var tools=el('div','tools');
       var cs=sessions.filter(function(x){return x.clientId===c.id}).sort(function(a,b){return b.start-a.start});
-      var h=el('button','ghost',(openId===c.id?'Nascondi':'Sessioni')+' ('+cs.length+')');
+      var h=ibtn('ghost',openId===c.id?'up':'list',(openId===c.id?'Nascondi sessioni':'Sessioni'),String(cs.length));
       h.onclick=function(){openId=openId===c.id?null:c.id;render()};
-      var m=el('button','ghost','Aggiungi tempo');
+      var m=ibtn('ghost','clock','Aggiungi tempo');
       m.onclick=function(){manualOpen=manualOpen===c.id?null:c.id;render()};
-      var d=el('button','ghost',confirmId===c.id?'Conferma eliminazione':'Elimina');
+      var d=ibtn('ghost',confirmId===c.id?'check':'trash',confirmId===c.id?'Conferma eliminazione':'Elimina');
       if(confirmId===c.id)d.style.color='var(--danger)';
       d.onclick=function(){if(confirmId===c.id){delClient(c)}else{confirmId=c.id;render();setTimeout(function(){if(confirmId===c.id){confirmId=null;render()}},4000)}};
       tools.appendChild(h);tools.appendChild(m);tools.appendChild(d);card.appendChild(tools);
       if(manualOpen===c.id){
         var mw=el('div','manual');
         var inp=document.createElement('input');inp.type='number';inp.min='1';inp.placeholder='minuti';
-        var ok=el('button','','Aggiungi minuti');
+        var ok=ibtn('','check','Aggiungi minuti');
         ok.onclick=function(){var v=parseInt(inp.value,10);if(v>0){manualOpen=null;addManual(c,v*60000)}};
         mw.appendChild(inp);mw.appendChild(ok);card.appendChild(mw);
       }
