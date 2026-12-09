@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Timer clienti</title>
 <meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
 <meta name="claude:search" content="Tracker del tempo di lavoro per clienti. Si aggiungono i clienti, si avvia e ferma un cronometro per ciascuno e le sessioni vengono sommate, con il totale di ore per cliente e un elenco delle sessioni. Aspetto pulito e minimale, simile a un time tracker o a un cronometro.">
 <style>
 :root{--bg:#f6f5f1;--card:#fff;--ink:#1f2421;--mute:#6b726d;--line:#e3e1d9;--accent:#1f6f5c;--accent-ink:#fff;--run:#e8f4ef;--danger:#b3412f}
@@ -88,7 +89,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   <div id="dupe" class="dupe" role="alertdialog" aria-live="assertive" style="display:none"></div>
   <div id="status" class="note" style="display:none"></div>
   <div id="list"></div>
-  <div class="backup"><button id="logoutBtn" type="button" class="ghost ib" aria-label="Esci e rimuovi token" title="Esci e rimuovi token"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg></button><span id="saveState" class="sub" style="margin:0 0 0 auto"></span></div>
+  <div class="backup"><button id="shareBtn" type="button" class="ghost ib" aria-label="Copia link di accesso da condividere" title="Copia link di accesso da condividere"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg></button><button id="logoutBtn" type="button" class="ghost ib" aria-label="Esci e rimuovi token" title="Esci e rimuovi token"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg></button><span id="saveState" class="sub" style="margin:0 0 0 auto"></span></div>
   </div>
 </main>
 <script>
@@ -293,9 +294,23 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     try{localStorage.removeItem(CFG)}catch(x){}
     token='';loaded=false;clients=[];sessions=[];showApp(false);
   };
+  $('shareBtn').onclick=function(){
+    var u=location.origin+location.pathname+'#t='+encodeURIComponent(token)+'&r='+encodeURIComponent(repo);
+    var done=function(){saved('Link copiato: invialo solo a persone fidate');setTimeout(function(){saved('')},6000)};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,function(){window.prompt('Copia il link (contiene il token):',u)})}
+    else{window.prompt('Copia il link (contiene il token):',u)}
+  };
   window.addEventListener('focus',function(){if(loaded&&!saving){loadRemote().then(render).catch(function(){})}});
 
   $('repoInput').value=DEFAULT_REPO;
+  try{
+    var hp=new URLSearchParams(location.hash.slice(1)),ht=hp.get('t');
+    if(ht){
+      var hr=hp.get('r')||DEFAULT_REPO;
+      localStorage.setItem(CFG,JSON.stringify({token:ht.trim(),repo:hr.trim()}));
+      history.replaceState(null,'',location.pathname+location.search);
+    }
+  }catch(x){}
   try{var c=JSON.parse(localStorage.getItem(CFG)||'null');if(c&&c.token){token=c.token;repo=c.repo||DEFAULT_REPO;$('repoInput').value=repo}}catch(x){}
   if(token){start()}else{showApp(false)}
 })();
