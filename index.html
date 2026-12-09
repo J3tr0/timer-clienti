@@ -55,6 +55,11 @@ button.ghost:hover{color:var(--ink)}
 .dupe p{margin:0 0 10px}
 .dupe .acts{display:flex;gap:8px;flex-wrap:wrap}
 .client.flash{outline:3px solid var(--accent);outline-offset:2px}
+.dlg{border:2px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);padding:20px;width:min(92vw,380px)}
+.dlg::backdrop{background:rgba(0,0,0,.5)}
+.dlg h2{margin:0 0 8px;font-size:18px;overflow-wrap:anywhere}
+.dlg p{margin:0 0 18px;color:var(--mute)}
+.dlg .acts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 .backup{display:flex;gap:8px;margin-top:24px}
 svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}
 button.ib{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:40px;min-height:40px}
@@ -241,9 +246,8 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
       h.onclick=function(){openId=openId===c.id?null:c.id;render()};
       var m=ibtn('ghost','clock','Aggiungi tempo');
       m.onclick=function(){manualOpen=manualOpen===c.id?null:c.id;render()};
-      var d=ibtn('ghost',confirmId===c.id?'check':'trash',confirmId===c.id?'Conferma eliminazione':'Elimina');
-      if(confirmId===c.id)d.style.color='var(--danger)';
-      d.onclick=function(){if(confirmId===c.id){delClient(c)}else{confirmId=c.id;render();setTimeout(function(){if(confirmId===c.id){confirmId=null;render()}},4000)}};
+      var d=ibtn('ghost','trash','Elimina cliente');
+      d.onclick=function(){askDelete(c)};
       tools.appendChild(h);tools.appendChild(m);tools.appendChild(d);card.appendChild(tools);
       if(manualOpen===c.id){
         var mw=el('div','manual');
@@ -296,6 +300,35 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   }
   function addManual(c,ms){
     c.totalMs=(c.totalMs||0)+ms;logSession(c,Date.now()-ms,ms,true);save();render();
+  }
+  /* Eliminazione in due passaggi: due conferme esplicite, il focus parte su Annulla */
+  function askDelete(c){
+    var n=sessions.filter(function(x){return x.clientId===c.id}).length;
+    var step=1;
+    var go=function(){delClient(c)};
+    if(typeof HTMLDialogElement==='undefined'){
+      if(window.confirm('Eliminare «'+c.name+'» con '+n+' sessioni?')&&window.confirm('Ultima conferma: eliminazione definitiva di «'+c.name+'». Non si può annullare.'))go();
+      return;
+    }
+    var dlg=document.createElement('dialog');dlg.className='dlg';dlg.setAttribute('aria-labelledby','dlgT');
+    var h=el('h2');h.id='dlgT';var p=el('p');var acts=el('div','acts');
+    var no=el('button','','Annulla');no.type='button';
+    var yes=el('button','primary','Continua');yes.type='button';
+    function paint(){
+      if(step===1){
+        h.textContent='Eliminare «'+c.name+'»?';
+        p.textContent='Ha '+n+(n===1?' sessione registrata':' sessioni registrate')+' ('+hm(totalOf(c))+' in totale).';
+      }else{
+        h.textContent='Ultima conferma';
+        p.textContent='«'+c.name+'», le sue sessioni e le sue ore verranno cancellati per sempre. Non si può annullare.';
+        yes.textContent='Elimina definitivamente';yes.className='stop';
+      }
+    }
+    no.onclick=function(){dlg.close();dlg.remove()};
+    yes.onclick=function(){if(step===1){step=2;paint();no.focus()}else{dlg.close();dlg.remove();go()}};
+    dlg.addEventListener('close',function(){dlg.remove()});
+    acts.appendChild(no);acts.appendChild(yes);dlg.appendChild(h);dlg.appendChild(p);dlg.appendChild(acts);
+    document.body.appendChild(dlg);paint();dlg.showModal();no.focus();
   }
   function delClient(c){
     confirmId=null;
